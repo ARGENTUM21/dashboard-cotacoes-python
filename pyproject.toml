@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dashboard-cotacoes-python"
+version = "1.0.0"
+description = "Dashboard de cotações USD/BRL: AwesomeAPI, histórico em SQLite e HTML/SVG estático, só com a biblioteca padrão"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+dashboard-cotacoes = "dashboard:main"
+
+[tool.setuptools]
+py-modules = ["dashboard"]
