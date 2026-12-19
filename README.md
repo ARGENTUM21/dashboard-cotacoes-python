@@ -1,6 +1,6 @@
 # Dashboard de cotações em Python
 
-![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue)
+![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue) [![testes](https://github.com/ARGENTUM21/dashboard-cotacoes-python/actions/workflows/testes.yml/badge.svg)](https://github.com/ARGENTUM21/dashboard-cotacoes-python/actions/workflows/testes.yml)
 
 Dashboard de cotações de câmbio (USD/BRL por padrão) feito **só com a
 biblioteca padrão do Python**: busca a cotação na
