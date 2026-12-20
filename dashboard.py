@@ -31,7 +31,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 API_URL = "https://economia.awesomeapi.com.br/json/last/{par}"
@@ -88,7 +88,7 @@ def interpretar_resposta(dados, par: str, coletado_em: str | None = None) -> dic
             "minima": float(item["low"]),
             "variacao_pct": float(item["pctChange"]),
             "coletado_em": coletado_em
-            or datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            or datetime.now(UTC).isoformat(timespec="seconds"),
             "origem": "api",
         }
     except (ValueError, KeyError, TypeError) as exc:
@@ -251,7 +251,7 @@ def gerar_serie_exemplo(par: str = "USD-BRL", dias: int = 30,
     par = validar_par(par)
     if dias < 1:
         raise ErroCotacao(f"--dias deve ser >= 1 (recebido: {dias}).")
-    fim = fim or datetime.now(timezone.utc)
+    fim = fim or datetime.now(UTC)
     serie = []
     anterior = None
     for i in range(dias):
@@ -387,7 +387,7 @@ def gerar_dashboard(cotacoes: list, gerado_em: str | None = None) -> str:
     """
     stats = estatisticas(cotacoes)
     par = html.escape(stats["par"])
-    gerado_em = gerado_em or datetime.now(timezone.utc).isoformat(timespec="seconds")
+    gerado_em = gerado_em or datetime.now(UTC).isoformat(timespec="seconds")
     sinal = "+" if stats["variacao_periodo_pct"] >= 0 else ""
     classe_var = "alta" if stats["variacao_periodo_pct"] >= 0 else "baixa"
 

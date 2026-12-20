@@ -13,7 +13,7 @@ import tempfile
 import unittest
 import urllib.error
 from contextlib import redirect_stderr, redirect_stdout
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from unittest import mock
 
@@ -167,7 +167,7 @@ class TestSqlite(unittest.TestCase):
 
 class TestSerieExemplo(unittest.TestCase):
     def test_deterministica_rotulada_e_crescente_no_tempo(self):
-        fim = datetime(2026, 12, 19, tzinfo=timezone.utc)
+        fim = datetime(2026, 12, 19, tzinfo=UTC)
         a = dashboard.gerar_serie_exemplo(dias=30, fim=fim)
         b = dashboard.gerar_serie_exemplo(dias=30, fim=fim)
         self.assertEqual(a, b)
@@ -226,7 +226,7 @@ class TestSvgEHtml(unittest.TestCase):
 
     def test_html_completo_sem_recursos_externos(self):
         serie = dashboard.gerar_serie_exemplo(
-            dias=10, fim=datetime(2026, 12, 19, tzinfo=timezone.utc))
+            dias=10, fim=datetime(2026, 12, 19, tzinfo=UTC))
         pagina = dashboard.gerar_dashboard(serie, gerado_em="2026-12-19T12:00:00+00:00")
         self.assertIn("<!DOCTYPE html>", pagina)
         self.assertIn("<svg", pagina)
