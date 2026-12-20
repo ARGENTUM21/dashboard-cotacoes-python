@@ -1,15 +1,4 @@
-# Python
-__pycache__/
-*.py[cod]
-.venv/
-venv/
-
-# Dados e artefatos gerados localmente (regenere com a CLI; não versionar)
 cotacoes.db
-cotacoes.csv
 dashboard.html
-
-# Editores / sistema
-.vscode/
-.idea/
-.DS_Store
+__pycache__/
+*.pyc
