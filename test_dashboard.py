@@ -13,13 +13,14 @@ import tempfile
 import unittest
 import urllib.error
 from contextlib import redirect_stderr, redirect_stdout
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from unittest import mock
 
 import dashboard
 from dashboard import ErroCotacao
 
+UTC = timezone.utc
 # Fixture no formato real da AwesomeAPI (números como texto).
 FIXTURE_API = {
     "USDBRL": {
