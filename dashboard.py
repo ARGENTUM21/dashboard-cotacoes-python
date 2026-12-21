@@ -31,9 +31,10 @@ import sys
 import time
 import urllib.error
 import urllib.request
-from datetime import UTC, datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+UTC = timezone.utc
 API_URL = "https://economia.awesomeapi.com.br/json/last/{par}"
 TIMEOUT = 10
 
