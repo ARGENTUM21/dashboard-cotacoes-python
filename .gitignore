@@ -2,3 +2,5 @@ cotacoes.db
 dashboard.html
 __pycache__/
 *.pyc
+.env*
+!.env.example
